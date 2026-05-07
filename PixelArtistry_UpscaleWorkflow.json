@@ -1,0 +1,275 @@
+{
+  "id": "205cebe4-3bb9-4446-83d2-d62a9ea94875",
+  "revision": 0,
+  "last_node_id": 8,
+  "last_link_id": 11,
+  "nodes": [
+    {
+      "id": 4,
+      "type": "LoadImage",
+      "pos": [
+        394.243896484375,
+        304.7837829589844
+      ],
+      "size": [
+        274.080078125,
+        314
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            2,
+            8
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.64",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "8d6a9360dcb44128e895b16d4b42f5c3b4e2cf73f79ca4ef1258cb83a8e95076.png",
+        "image"
+      ]
+    },
+    {
+      "id": 7,
+      "type": "SaveImage",
+      "pos": [
+        1474.3206787109375,
+        920.0324096679688
+      ],
+      "size": [
+        270,
+        270.00006103515625
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 9
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.64",
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "ComfyUI"
+      ]
+    },
+    {
+      "id": 1,
+      "type": "InvSRSampler",
+      "pos": [
+        903.3666381835938,
+        662.3363037109375
+      ],
+      "size": [
+        276.751953125,
+        246
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "invsr_pipe",
+          "type": "INVSR_PIPE",
+          "link": 1
+        },
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            9,
+            11
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "ComfyUI_InvSR",
+        "ver": "98e52dd07d500c91d57b5cf8b7e9994790cb6f1b",
+        "Node name for S&R": "InvSRSampler"
+      },
+      "widgets_values": [
+        1,
+        1,
+        1,
+        4,
+        128,
+        "none",
+        1464414306,
+        "randomize"
+      ]
+    },
+    {
+      "id": 8,
+      "type": "Image Comparer (rgthree)",
+      "pos": [
+        1831.173095703125,
+        508.70068359375
+      ],
+      "size": [
+        517.2808837890625,
+        353.31866455078125
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "dir": 3,
+          "name": "image_a",
+          "type": "IMAGE",
+          "link": 8
+        },
+        {
+          "dir": 3,
+          "name": "image_b",
+          "type": "IMAGE",
+          "link": 11
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "rgthree-comfy",
+        "ver": "1.0.2510052058",
+        "comparer_mode": "Slide"
+      },
+      "widgets_values": [
+        [
+          {
+            "name": "A",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_bicyn_00003_.png&type=temp&subfolder=&rand=0.7753329075800619"
+          },
+          {
+            "name": "B",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_bicyn_00004_.png&type=temp&subfolder=&rand=0.6759319810747223"
+          }
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "type": "LoadInvSRModels",
+      "pos": [
+        408.70709228515625,
+        800.9510498046875
+      ],
+      "size": [
+        270,
+        130
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "invsr_pipe",
+          "type": "INVSR_PIPE",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "ComfyUI_InvSR",
+        "ver": "98e52dd07d500c91d57b5cf8b7e9994790cb6f1b",
+        "Node name for S&R": "LoadInvSRModels"
+      },
+      "widgets_values": [
+        "stabilityai/sd-turbo",
+        "noise_predictor_sd_turbo_v5.pth",
+        "fp16",
+        true
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      3,
+      0,
+      1,
+      0,
+      "INVSR_PIPE"
+    ],
+    [
+      2,
+      4,
+      0,
+      1,
+      1,
+      "IMAGE"
+    ],
+    [
+      8,
+      4,
+      0,
+      8,
+      0,
+      "IMAGE"
+    ],
+    [
+      9,
+      1,
+      0,
+      7,
+      0,
+      "IMAGE"
+    ],
+    [
+      11,
+      1,
+      0,
+      8,
+      1,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 1.1167815779424766,
+      "offset": [
+        312.7181830573236,
+        -7.415708861366703
+      ]
+    },
+    "frontendVersion": "1.27.10",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}
